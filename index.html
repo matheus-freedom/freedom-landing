@@ -58,10 +58,10 @@
   @media (min-width:900px){.hero{padding:6.5rem 0 5.5rem}}
   .hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;background:radial-gradient(60% 50% at 70% 10%,rgba(245,146,30,.22),transparent 60%);pointer-events:none}
   .hero .wrap{position:relative;display:grid;gap:1.75rem;max-width:52rem}
-  .hero h1 .rot{display:inline-block;color:var(--orange);position:relative;min-width:1ch}
-  .hero h1 .rot::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:.08em;background:var(--orange);opacity:.55;border-radius:2px}
-  .rot-word{display:inline-block;transition:opacity .3s ease,transform .3s ease}
-  .rot-word.out{opacity:0;transform:translateY(.25em)}
+  /* palavra rotativa: todas as variantes ocupam a mesma célula, então a altura do título nunca muda */
+  .hero h1 .rot{display:grid;color:var(--orange)}
+  .rot-word{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(.25em);transition:opacity .3s ease,transform .3s ease,visibility 0s .3s;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.1em;text-decoration-color:rgba(245,146,30,.55)}
+  .rot-word.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
   .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
   .trust{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;padding:0;margin:.5rem 0 0;list-style:none;color:var(--muted);font-size:.92rem;font-weight:500}
   .trust li{display:flex;align-items:center;gap:.5rem}
@@ -219,7 +219,7 @@
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow">Escola de inglês online · aulas ao vivo · desde 2021</p>
-    <h1>Aula de inglês ao vivo sobre <span class="rot"><span class="rot-word" id="rot">qualquer assunto.</span></span></h1>
+    <h1>Aula de inglês ao vivo sobre <span class="rot" id="rot"><span class="rot-word on">qualquer assunto.</span><span class="rot-word">medicina.</span><span class="rot-word">engenharia.</span><span class="rot-word">psicologia.</span><span class="rot-word">finanças.</span><span class="rot-word">a sua viagem.</span><span class="rot-word">o seu trabalho.</span></span></h1>
     <p class="lead">Medicina, engenharia, psicologia, finanças, a viagem que você vai fazer ou o trabalho que você quer conquistar. Na Freedom, o assunto da aula é o <strong>seu</strong> — e a tecnologia que permite isso só existe aqui.</p>
     <div class="cta-row">
       <a class="btn btn-wa" href="https://wa.me/message/JZDOD5MBRXEAO1" target="_blank" rel="noopener">
@@ -464,11 +464,9 @@
   if(!el) return;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce) return;
-  var words=['medicina.','engenharia.','psicologia.','finanças.','a sua viagem.','o seu trabalho.','qualquer assunto.'];
-  var i=0;
+  var words=[].slice.call(el.querySelectorAll('.rot-word')), i=0;
   setInterval(function(){
-    el.classList.add('out');
-    setTimeout(function(){ i=(i+1)%words.length; el.textContent=words[i]; el.classList.remove('out'); },300);
+    words[i].classList.remove('on'); i=(i+1)%words.length; words[i].classList.add('on');
   },2400);
 })();
 </script>
