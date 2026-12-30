@@ -5,6 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Freedom Language Center</title>
 <meta name="description" content="Escola de inglês online com aulas ao vivo sobre o assunto que importa pra você. Turmas de no máximo 5 alunos, professores selecionados e tecnologia exclusiva. Agende sua aula experimental.">
+<link rel="canonical" href="https://freedom.app.br/">
+<meta name="theme-color" content="#141210">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<!-- Prévia do link no WhatsApp e nas redes -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Freedom Language Center">
+<meta property="og:url" content="https://freedom.app.br/">
+<meta property="og:title" content="Freedom Language Center">
+<meta property="og:description" content="Aulas de inglês ao vivo sobre o assunto que importa pra você. Turmas de no máximo 5 alunos.">
+<meta property="og:image" content="https://freedom.app.br/img/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Quem salvou freedom.app.br na tela do celular quer o app, não o site.
+  if (navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) location.replace('https://freedom.app.br/plataforma');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -46,12 +65,16 @@
   .btn-wa{background:var(--wa);color:#062b13;box-shadow:0 10px 30px -10px rgba(37,211,102,.6)}
   .btn-wa:hover{background:#3ae07a;transform:translateY(-1px)}
   .btn svg{width:1.15em;height:1.15em;flex:none}
+  @media (max-width:420px){.final .btn{padding-inline:1.1rem;font-size:.84rem}}
 
   /* header */
   header{position:sticky;top:0;z-index:40;background:rgba(20,18,16,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
   .nav img{height:30px;width:auto}
   .nav .btn{padding:.6rem 1.1rem;font-size:.78rem}
+  .nav-links{display:flex;gap:.6rem;align-items:center}
+  /* No celular o botão do WhatsApp já fica fixo no rodapé da tela. */
+  @media (max-width:560px){.nav-links .btn-primary{display:none}}
 
   /* hero */
   .hero{position:relative;padding:4.5rem 0 4rem;overflow:hidden}
@@ -185,13 +208,14 @@
   /* final cta */
   .final{position:relative;overflow:hidden;text-align:center;padding:6rem 0}
   .final::before{content:"";position:absolute;inset:auto -20% -60%;height:120%;background:radial-gradient(50% 50% at 50% 100%,rgba(245,146,30,.28),transparent 65%);pointer-events:none}
-  .final .wrap{position:relative;display:grid;gap:1.5rem;justify-items:center;max-width:46rem}
+  .final .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;justify-items:center;max-width:46rem}
   .final .lead{text-align:center}
   .final small{color:var(--muted);font-size:.88rem}
 
   footer{border-top:1px solid var(--line);padding:2.5rem 0 7rem}
   @media (min-width:900px){footer{padding-bottom:2.5rem}}
   footer .wrap{display:flex;flex-wrap:wrap;gap:1.25rem 2rem;align-items:center;justify-content:space-between;color:var(--muted);font-size:.88rem}
+  footer .legal{flex-basis:100%;padding-top:1.25rem;border-top:1px solid var(--line);font-size:.82rem;line-height:1.7}
   footer img{height:34px;width:auto;opacity:.9}
   footer a{text-decoration:none}
   footer a:hover{color:var(--orange2)}
@@ -209,7 +233,10 @@
 <header>
   <div class="wrap nav">
     <a href="#top" aria-label="Freedom Language Center"><img src="img/logo-white.png" alt="Freedom — Take your time"></a>
-    <a class="btn btn-primary" href="https://wa.me/message/JZDOD5MBRXEAO1" target="_blank" rel="noopener">Aula experimental</a>
+    <div class="nav-links">
+      <a class="btn btn-ghost" href="https://freedom.app.br/plataforma">Área do aluno</a>
+      <a class="btn btn-primary" href="https://wa.me/message/JZDOD5MBRXEAO1" target="_blank" rel="noopener">Aula experimental</a>
+    </div>
   </div>
 </header>
 
@@ -436,6 +463,8 @@
     <img src="img/logo-white.png" alt="Freedom — Take your time">
     <span>Freedom Language Center · escola de inglês 100% online</span>
     <a href="https://instagram.com/instafreedom_" target="_blank" rel="noopener">@instafreedom_</a>
+    <a href="https://freedom.app.br/plataforma">Área do aluno</a>
+    <p class="legal">Freedom Language Center Ensino de Idiomas LTDA · CNPJ 59.253.844/0001-97<br><a href="mailto:contato.freedomenglish@gmail.com">contato.freedomenglish@gmail.com</a></p>
   </div>
 </footer>
 
